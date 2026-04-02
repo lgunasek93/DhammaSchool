@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+@theme {
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --color-background: #faf9f6;
+  --color-primary: #8c5000;
+  --color-on-error-container: #93000a;
+  --color-on-tertiary-container: #753401;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f3f1;
+  --color-on-error: #ffffff;
+  --color-surface-container-high: #e9e8e5;
+  --color-on-primary-fixed: #2d1600;
+  --color-error: #ba1a1a;
+  --color-tertiary-container: #fc9f66;
+  --color-tertiary-fixed: #ffdbc9;
+  --color-on-secondary-fixed-variant: #574500;
+  --color-secondary-fixed: #ffe088;
+  --color-outline: #857467;
+  --color-surface-container-highest: #e3e2e0;
+  --color-secondary-container: #fed65b;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary-fixed: #321200;
+  --color-outline-variant: #d8c3b4;
+  --color-on-secondary-container: #745c00;
+  --color-inverse-surface: #2f312f;
+  --color-inverse-primary: #ffb873;
+  --color-on-primary: #ffffff;
+  --color-surface-tint: #8c5000;
+  --color-secondary: #735c00;
+  --color-surface-dim: #dbdad7;
+  --color-on-primary-fixed-variant: #6a3b00;
+  --color-on-background: #1a1c1a;
+  --color-primary-container: #fca13f;
+  --color-on-primary-container: #6b3c00;
+  --color-surface: #faf9f6;
+  --color-on-tertiary-fixed-variant: #753401;
+  --color-tertiary: #934b19;
+  --color-surface-container: #efeeeb;
+  --color-tertiary-fixed-dim: #ffb68c;
+  --color-surface-bright: #faf9f6;
+  --color-on-surface-variant: #534439;
+  --color-secondary-fixed-dim: #e9c349;
+  --color-on-surface: #1a1c1a;
+  --color-primary-fixed-dim: #ffb873;
+  --color-surface-variant: #e3e2e0;
+  --color-primary-fixed: #ffdcbf;
+  --color-on-tertiary: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-secondary-fixed: #241a00;
+  --color-inverse-on-surface: #f2f1ee;
+
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container;
+  }
+}
+
+.glass-nav {
+  @apply backdrop-blur-xl bg-background/80;
+}
+
+.hero-saffron-glow {
+  background: linear-gradient(135deg, #8c5000 0%, #fca13f 100%);
+}
+
+@media print {
+  /* Hide the sidebar and top navigation bars */
+  nav, aside, header, .no-print {
+    display: none !important;
+  }
+  
+  /* Ensure the worksheet body takes up the whole page structure */
+  .worksheet-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
